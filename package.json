@@ -1,0 +1,28 @@
+{
+  "name": "mongodb-library-system",
+  "version": "1.0.0",
+  "description": "A MongoDB-based library system demonstrating NoSQL concepts and CRUD operations",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "demo": "node demo.js",
+    "dev": "nodemon index.js",
+    "verify": "node verify.js",
+    "clean": "node -e \"require('./config/db').connect().then(db => db.getCollection('books').deleteMany({}).then(() => db.getCollection('authors').deleteMany({}).then(() => db.getCollection('genres').deleteMany({}).then(() => console.log('Database cleaned') && process.exit(0))))).catch(err => console.error(err) && process.exit(1))\""
+  },
+  "keywords": [
+    "mongodb",
+    "nosql",
+    "library",
+    "crud",
+    "database"
+  ],
+  "author": "Student",
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^6.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
